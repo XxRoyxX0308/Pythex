@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "數獨投稿審核",
+    "en": "Sudoku Submission Review"
+  },
+  "tags": {
+    "zh-Hant": ["二維串列", "回溯", "計數"],
+    "en": ["2D list", "backtracking", "counting"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "先把題目給的每個數字都檢查一遍：在它的橫排、直行、2 × 3 區塊裡，除了自己以外有沒有相同的數字。有就直接輸出 No Solution。",
+      "回溯時不要找到一個解就停，改成「數解的個數」：每找到一個完整盤面就記下來，數到 2 個就可以提早結束。",
+      "(r, c) 所在區塊的左上角是 (r // 2 * 2, c // 3 * 3)，區塊是 2 列 × 3 行。"
+    ],
+    "en": [
+      "First check every given number: is the same number elsewhere in its row, column or 2 × 3 section? If so, print No Solution right away.",
+      "Do not stop at the first solution. Count solutions instead: record each completed grid, and stop early once you have found 2.",
+      "The top-left corner of the section containing (r, c) is (r // 2 * 2, c // 3 * 3). A section is 2 rows × 3 columns."
+    ]
+  }
+}

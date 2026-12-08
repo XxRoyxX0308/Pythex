@@ -1,0 +1,16 @@
+{
+  "title": {
+    "zh-Hant": "密碼猜測",
+    "en": "Password Guessing"
+  },
+  "concept": {
+    "zh-Hant": "用 XAYB（位置相同 / 字元相同但位置不同）衡量兩個字串有多像，再把所有可能的答案逐一和線索比對，篩出符合的。",
+    "en": "Measure how close two strings are with XAYB (same position / same character in another position), then test every possible answer against the clues and keep the ones that agree."
+  },
+  "core": {
+    "zh-Hant": "讀入猜測與相似度 → 寫出計算 XAYB 的函式 → 列舉（或逐位建立並剪枝）所有候選答案 → 留下對每條線索都相符、且符合規則的 → 依指定順序輸出",
+    "en": "Read guesses and similarity scores → write a function that computes XAYB → enumerate (or build position by position with pruning) every candidate → keep those that agree with every clue and follow the rules → print in the required order"
+  },
+  "order": 7,
+  "origin": "VI. Computer Password Guessing (30%)\nPassword Composition Rules\n1. Length: Must be between 4 to 7 characters.\n2. Allowed Characters: Uppercase letters A to D; Lowercase letters a to d; Digits 0 to 9; Special characters @, #, $, !, _\n3. Required Elements: Must contain at least one special character, one uppercase letter, one lowercase letter, and one digit.\n4. No Repetition: The same character cannot appear more than once in the password.\nFunctions\n- T (Validate): Check if a password is valid according to the composition rules. Output T if valid, and F if invalid.\n- S (Similarity): Compare two passwords of the same length. Output the similarity in the form XAYB, where X: the count of characters that are correct in both value and position; Y: the count of characters that are correct in value but in the wrong position.\n- G (Guessing): Given multiple sets of guessed passwords and their corresponding similarity scores (XAYB), calculate all possible valid passwords. Output Ordering: Results must be sorted first by length (shortest to longest), and then by the specific character order: A B C D a b c d 0 1 2 3 4 5 6 7 8 9 @ # $ ! _. Logic Example: If you input A1@dC 0A0B, it means for a 5-character password, the characters A, 1, @, d, and C do not appear in the password at all. Note: The guessing operation may include guesses for different password lengths. For guesses of the same length, they all refer to the same target password.\nExample 1: T / 5 / $b9B / 1A3bc / C87!! / d_A*B / cA!652a -> FFFFT\nExample 2: S / 6 / !Bd3 9B!0 / d_AB Ac6_ / 4a@!A !32d@ / #$b9B #A6_c / A8!a5 803ab / a#D@_ 65a_1 -> 1A1B / 0A2B / 0A2B / 1A0B / 1A1B / 0A2B\nExample 3: G / 11 / @A3d 0A0B / 1C$B 0A0B / #7bD 2A0B / !aC4 0A0B / #9D2 2A1B / A1@dC 0A0B / D3#bA 0A0B / C8@Da 0A0B / A5B_c 1A2B / B7#Cd 1A1B / !9_cA 2A1B -> #9cD / B9_7c !7Bc_ !7_Bc\nSamples:\nT / 5 / A1a_ / A1a2 / B@b3 / 1!a_@2 / a@1B -> TFTTT\nS / 4 / A1a! A1a! / A1a! A1a@ / A1a! !a1A / 1Ab_ A8c? -> 4A0B / 3A0B / 0A4B / 0A1B\nG / 3 / X9x_ 0A0B / Y8y! 0A0B / A1a@ 4A0B -> A1a@\nG / 4 / B2b_1 4A0B / B2b_3 4A0B / B2b_C 4A0B / Ab2B_ 0A4B -> B2b_D B2b_a B2b_c B2b_d B2b_0 B2b_4 B2b_5 B2b_6 B2b_7 B2b_8 B2b_9 B2b_@ B2b_# B2b_$ B2b_!"
+}

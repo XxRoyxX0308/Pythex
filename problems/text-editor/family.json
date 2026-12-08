@@ -1,0 +1,16 @@
+{
+  "title": {
+    "zh-Hant": "文字編輯器",
+    "en": "Text Editor"
+  },
+  "concept": {
+    "zh-Hant": "把文章存成「行 → 字的串列」，逐一解析編輯指令，依行號與字的位置插入、刪除、替換，並用完整的字做比對。",
+    "en": "Store a text as lines of word lists, parse each editing command, and insert, delete or replace by line number and word position, always matching whole words."
+  },
+  "core": {
+    "zh-Hant": "讀入文字並拆成字的串列 → 逐行讀指令、依名稱分派 → 用位置（從 1 起算）插入 / 刪除，或對全文逐字比對替換 → 輸出查詢結果與最後的文章",
+    "en": "Read the text and split it into word lists → read commands one by one and dispatch by name → insert / delete by position (counting from 1), or replace by matching whole words → print query results and the final text"
+  },
+  "order": 6,
+  "origin": "V. Text Editor (20%)\nDesign a simple command-line text editor. Please note that the editor is case-sensitive (uppercase and lowercase letters are treated as distinct).\nCommands:\nawf i n word: add word before the n-th word of line i\nawa i n word: add word after the n-th word of line i\nasf i sentence: add sentence at the front of line i\nasa i sentence: add sentence at the end of line i\nif key word: add word before every key in the text\nia key word: add word after every key in the text\ndw i n: delete the n-th word of line i\ndl i: delete line i (other line numbers are affected)\nrp old new: replace every old in the text with new\nc: current total word count of the text\nInput Specifications\n1. First Line: Two integers, M and N. M represents the number of lines in the original text. N represents the number of editing commands. (2 <= M, N <= 10)\n2. Next M Lines: Each line contains one sentence of the original text, with words separated by spaces. The original text contains no punctuation. Line numbers and word positions both start counting from 1.\n3. Next N Lines: Each line starts with a string representing an editing command, followed by its corresponding control strings/parameters, separated by spaces.\nOutput Specifications\nOutput the final version of the text after all editing commands have been applied.\nExample: 2 5 / Hello good morning / This is my pen / awa 1 2 amazing / dl 1 / rp pen earth / if is New / c -> output: 5 (the word count printed first) / This New is my earth\nSamples:\n5 6 / Morning mom / Morning dear / What is for breakfast / Here are your eggs / Looks good / if Morning Good / rp Morning night / dl 1 / dw 1 3 / asa 4 thanks mom / c -> 14 / Good night / What is for breakfast / Here are your eggs / Looks good thanks mom\n5 5 / Pen / Pineapple / Orange Pen / Ugh / Apple / dl 3 / awa 2 1 Pen / ia Apple Pen / awf 1 1 Apple / asf 4 Pen Pineapple -> Apple Pen / Pineapple Pen / Ugh / Pen Pineapple Apple Pen\n2 3 / is is is / was was were / rp was were / if were ha / ia is woo -> is woo is woo is woo / ha were ha were ha were\n2 4 / This is line one / This is line two / dw 1 1 / dw 1 2 / dw 1 2 / dw 1 1 -> This is line two"
+}

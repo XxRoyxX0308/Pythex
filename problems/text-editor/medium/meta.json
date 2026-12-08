@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "會議紀錄編輯器",
+    "en": "Meeting Minutes Editor"
+  },
+  "tags": {
+    "zh-Hant": ["字串", "二維串列", "模擬"],
+    "en": ["strings", "2D list", "simulation"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "把紀錄存成 text = [input().split() for _ in range(m)]，每一行是一個字串串列。指令用 split() 拆開，cmd[0] 是指令名稱。",
+      "asf / asa 後面的句子就是 cmd[2:]，直接和那一行的串列相接。dl 用 text.pop(i - 1)，後面的行號自然會往前遞補。",
+      "if / ia 不要邊插入邊掃描同一個串列：對每一行建一個新串列，逐字複製原本的字，遇到 key 時在前面或後面多放一個 word。"
+    ],
+    "en": [
+      "Store the minutes as text = [input().split() for _ in range(m)], one list of words per line. Split each command; cmd[0] is its name.",
+      "The sentence of asf / asa is simply cmd[2:], joined to that line's list. For dl use text.pop(i - 1), and the later lines move up on their own.",
+      "For if / ia, do not insert into a list while scanning it. Build a new list for each line, copy the original words one by one, and add word before or after each key."
+    ]
+  }
+}

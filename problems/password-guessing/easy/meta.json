@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "猜密碼裁判",
+    "en": "Password Game Referee"
+  },
+  "tags": {
+    "zh-Hant": ["字串", "集合", "計數"],
+    "en": ["strings", "sets", "counting"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "X：用 zip(secret, guess) 一個位置一個位置比，相同就加 1。",
+      "兩個字串都沒有重複字元，所以「共同的字元數」就是 len(set(secret) & set(guess))。",
+      "共同的字元包含了位置也對的那些，所以 Y = 共同字元數 − X。每一組都要重新計算。"
+    ],
+    "en": [
+      "X: compare position by position with zip(secret, guess) and add 1 for each match.",
+      "Neither string has repeated characters, so the number of shared characters is len(set(secret) & set(guess)).",
+      "The shared characters include those in the right place, so Y = shared count − X. Recompute everything for each pair."
+    ]
+  }
+}

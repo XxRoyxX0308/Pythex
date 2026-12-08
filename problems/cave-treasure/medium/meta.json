@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "藏寶圖與背包",
+    "en": "Treasure Map and Backpack"
+  },
+  "tags": {
+    "zh-Hant": ["遞迴", "深度優先搜尋", "回溯", "字典"],
+    "en": ["recursion", "depth-first search", "backtracking", "dictionaries"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "山洞編號不是 1 到 N，用字典 cave[ID] = (V, W, Y, Z) 存起來最方便。",
+      "dfs(u, room, visited)：已經進入 u、背包還剩 room，回傳接下來最多還能拿多少。只有「不是 0、沒去過、重量 ≤ room」的山洞可以前往。",
+      "依編號由小到大試每一個起點（起點本身也要放得下），只有總價值「嚴格大於」目前最佳時才更新，這樣平手時就會留下編號最小的。"
+    ],
+    "en": [
+      "Cave IDs are not 1 to N, so a dict cave[ID] = (V, W, Y, Z) is the easiest way to store them.",
+      "dfs(u, room, visited): you are inside u with room capacity left. Return the most value you can still collect. Only caves that are not 0, not visited and weigh at most room can be entered.",
+      "Try every starting cave in increasing ID order (the starting cave must fit too), and update the best only when the total is strictly greater. Then a tie keeps the smallest ID."
+    ]
+  }
+}

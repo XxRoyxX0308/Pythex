@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "迎新圖形賓果",
+    "en": "Pattern Bingo Party"
+  },
+  "tags": {
+    "zh-Hant": ["二維串列", "模擬", "條件判斷"],
+    "en": ["2D list", "simulation", "conditionals"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "先算出每個橫排、每個直行、兩條對角線是否完成，存成 rows、cols、d1、d2 這些布林值，再用它們組合圖形。",
+      "T 型的數量是「第 1 排完成時，第 2 到第 N − 1 行裡完成的直行數」，用 0 起算的索引就是 cols[1:n - 1]。",
+      "圖形分數是另外加的：先把所有連線的分數加起來，再依序加上 T、X、L 的分數。"
+    ],
+    "en": [
+      "First work out whether each row, each column and both diagonals are complete, and store them as booleans rows, cols, d1, d2. Then combine them into shapes.",
+      "The number of T-shapes is the number of complete columns among columns 2 to N − 1 when row 1 is complete. With 0-based indexes, that is cols[1:n - 1].",
+      "Shape points are extra: add up all the line points first, then add the T, X and L points."
+    ]
+  }
+}

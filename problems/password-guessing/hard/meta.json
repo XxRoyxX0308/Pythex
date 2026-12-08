@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "電腦猜密碼",
+    "en": "The Computer Guesses the Password"
+  },
+  "tags": {
+    "zh-Hant": ["回溯", "剪枝", "字串", "時間複雜度"],
+    "en": ["backtracking", "pruning", "strings", "time complexity"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "先把線索依猜測的長度分組，每一組各自求解。字元順序就用字串 ORDER = \"ABCDabcd0123456789@#$!_\"：DFS 每一位都照 ORDER 的順序試，找到的密碼自然就排好了。",
+      "對每條線索記錄目前已經「位置相同」的個數 a 和「共同字元」的個數 c。放下一個字元後，a 超過 X 或 c 超過 X + Y 就不可能了；剩下的位置全部都算進去也補不到 X 或 X + Y，也不可能。",
+      "字元種類也可以提早檢查：還缺的種類數比剩下的位置還多時就可以回頭。走到最後一位時，記得再確認四種字元都有。"
+    ],
+    "en": [
+      "Group the clues by guess length and solve each group separately. Use ORDER = \"ABCDabcd0123456789@#$!_\" and try characters in that order at every DFS step; the passwords you find come out already sorted.",
+      "For each clue, track a, the number of matching positions so far, and c, the number of shared characters so far. After placing a character, it is hopeless if a exceeds X or c exceeds X + Y, and also if even counting every remaining position cannot reach X or X + Y.",
+      "Character types can be checked early as well: backtrack when more types are missing than positions remain. When the password is complete, confirm all four types are present."
+    ]
+  }
+}

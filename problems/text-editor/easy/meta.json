@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "夜市跑馬燈",
+    "en": "Night Market Marquee"
+  },
+  "tags": {
+    "zh-Hant": ["字串", "串列", "模擬"],
+    "en": ["strings", "lists", "simulation"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "用 words = input().split() 把標語存成串列，每個指令也用 split() 拆開來看第一個字是哪一種。",
+      "題目的位置從 1 開始，Python 串列的索引從 0 開始：第 n 個字是 words[n - 1]，在它前面插入用 words.insert(n - 1, w)。",
+      "替換時要一個字一個字比對（w == old），不要對整行字串用 replace，否則 This 裡的 is 也會被換掉。"
+    ],
+    "en": [
+      "Store the slogan as a list with words = input().split(), and split each command to see which kind it is.",
+      "Positions start at 1 but Python list indexes start at 0: word n is words[n - 1], and inserting before it is words.insert(n - 1, w).",
+      "When replacing, compare word by word (w == old). Do not call replace on the whole line, or the is inside This gets replaced too."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "保險箱密碼",
+    "en": "The Safe Code"
+  },
+  "tags": {
+    "zh-Hant": ["暴力列舉", "字串", "集合"],
+    "en": ["brute force", "strings", "sets"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "可能的密碼只有 10 × 9 × 8 × 7 = 5040 個，全部列出來一個一個檢查就夠快了。itertools.permutations(\"0123456789\", 4) 會依由小到大的順序產生它們。",
+      "寫一個函式 score(code, guess) 回傳 \"XAYB\" 字串。某個 code 對每一條線索算出的 score 都和記錄相同，它才是可能的密碼。",
+      "把密碼當成字串處理，0 開頭才不會消失；也別忘了 4 個數字必須都不同。"
+    ],
+    "en": [
+      "There are only 10 × 9 × 8 × 7 = 5040 possible codes, so checking every one of them is fast enough. itertools.permutations(\"0123456789\", 4) produces them in increasing order.",
+      "Write a function score(code, guess) that returns the \"XAYB\" string. A code is possible only if its score matches the recorded hint for every clue.",
+      "Treat codes as strings so a leading 0 is not lost, and remember that the 4 digits must all be different."
+    ]
+  }
+}

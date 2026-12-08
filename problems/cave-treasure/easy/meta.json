@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "觀景步道",
+    "en": "Scenic Trails"
+  },
+  "tags": {
+    "zh-Hant": ["遞迴", "深度優先搜尋", "回溯"],
+    "en": ["recursion", "depth-first search", "backtracking"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "寫一個遞迴函式 dfs(u)：回傳「現在站在 u，接下來最多還能拿幾分（含 u 自己）」。",
+      "在 dfs(u) 裡，對每一條能走的步道（不是 0、還沒去過）呼叫 dfs，取最大值再加上 u 的分數。",
+      "進入下一站前把它加進 visited，從那條路回來後要把它移除，換另一條路線時才能再經過它。"
+    ],
+    "en": [
+      "Write a recursive function dfs(u) that returns the most points you can still earn standing at u, including u itself.",
+      "Inside dfs(u), call dfs on every usable trail (not 0, not yet visited), take the maximum, and add u's score.",
+      "Add the next viewpoint to visited before going there, and remove it after you come back, so another route can still pass through it."
+    ]
+  }
+}

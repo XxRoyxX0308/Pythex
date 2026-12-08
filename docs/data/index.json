@@ -170,6 +170,429 @@
           "hidden_count": 10
         }
       ]
+    },
+    {
+      "id": "sudoku-backtracking",
+      "title": {
+        "zh-Hant": "迷你數獨",
+        "en": "Mini Sudoku"
+      },
+      "concept": {
+        "zh-Hant": "用回溯法填數字盤面：每填一格就檢查同排、同行、同區塊（以及其他限制）有沒有重複，走不通就退回上一步換下一個數字。",
+        "en": "Fill a number grid with backtracking: after each placement, check the row, column, block (and any other group) for repeats, and step back to try the next value when stuck."
+      },
+      "core": {
+        "zh-Hant": "讀入有空格的盤面 → 找下一個空格 → 依序嘗試每個數字並檢查橫排 / 直行 / 區塊等限制 → 合法就遞迴、失敗就復原 → 輸出完成的盤面（或解的個數判斷）",
+        "en": "Read a grid with blanks → find the next empty cell → try each value and check row / column / block constraints → recurse if allowed, undo on failure → print the completed grid (or a verdict based on the number of solutions)"
+      },
+      "problems": [
+        {
+          "id": "sudoku-backtracking-easy",
+          "difficulty": "easy",
+          "title": {
+            "zh-Hant": "花圃配色",
+            "en": "Flower Bed"
+          },
+          "tags": {
+            "zh-Hant": [
+              "二維串列",
+              "回溯",
+              "遞迴"
+            ],
+            "en": [
+              "2D list",
+              "backtracking",
+              "recursion"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 8
+        },
+        {
+          "id": "sudoku-backtracking-medium",
+          "difficulty": "medium",
+          "title": {
+            "zh-Hant": "數獨投稿審核",
+            "en": "Sudoku Submission Review"
+          },
+          "tags": {
+            "zh-Hant": [
+              "二維串列",
+              "回溯",
+              "計數"
+            ],
+            "en": [
+              "2D list",
+              "backtracking",
+              "counting"
+            ]
+          },
+          "sample_count": 3,
+          "hidden_count": 11
+        },
+        {
+          "id": "sudoku-backtracking-hard",
+          "difficulty": "hard",
+          "title": {
+            "zh-Hant": "週末版對角線數獨",
+            "en": "Weekend Diagonal Sudoku"
+          },
+          "tags": {
+            "zh-Hant": [
+              "回溯",
+              "剪枝",
+              "位元運算",
+              "時間複雜度"
+            ],
+            "en": [
+              "backtracking",
+              "pruning",
+              "bitmasks",
+              "time complexity"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 9
+        }
+      ]
+    },
+    {
+      "id": "bingo-scoring",
+      "title": {
+        "zh-Hant": "賓果計分",
+        "en": "Bingo Scoring"
+      },
+      "concept": {
+        "zh-Hant": "在 N × N 卡片上圈出被叫到的數字，數出完成的橫排、直行、對角線，再依照連線組成的圖形加分。",
+        "en": "Circle the called numbers on an N × N card, count the completed rows, columns and diagonals, and award extra points for the shapes those lines form."
+      },
+      "core": {
+        "zh-Hant": "讀入 N × N 卡片 → 建立「數字 → 位置」並圈選號碼 → 判斷每個橫排 / 直行 / 對角線是否完成 → 依規則組合成圖形並計分 → 輸出分數或比較結果",
+        "en": "Read an N × N card → map numbers to positions and circle the calls → decide which rows / columns / diagonals are complete → combine them into shapes and score by the rules → print the scores or the comparison"
+      },
+      "problems": [
+        {
+          "id": "bingo-scoring-easy",
+          "difficulty": "easy",
+          "title": {
+            "zh-Hant": "動物園集章卡",
+            "en": "Zoo Stamp Card"
+          },
+          "tags": {
+            "zh-Hant": [
+              "二維串列",
+              "集合",
+              "計數"
+            ],
+            "en": [
+              "2D list",
+              "sets",
+              "counting"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 8
+        },
+        {
+          "id": "bingo-scoring-medium",
+          "difficulty": "medium",
+          "title": {
+            "zh-Hant": "迎新圖形賓果",
+            "en": "Pattern Bingo Party"
+          },
+          "tags": {
+            "zh-Hant": [
+              "二維串列",
+              "模擬",
+              "條件判斷"
+            ],
+            "en": [
+              "2D list",
+              "simulation",
+              "conditionals"
+            ]
+          },
+          "sample_count": 3,
+          "hidden_count": 9
+        },
+        {
+          "id": "bingo-scoring-hard",
+          "difficulty": "hard",
+          "title": {
+            "zh-Hant": "直播賓果大賽",
+            "en": "Live Bingo Tournament"
+          },
+          "tags": {
+            "zh-Hant": [
+              "模擬",
+              "計數器",
+              "時間複雜度"
+            ],
+            "en": [
+              "simulation",
+              "counters",
+              "time complexity"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 9
+        }
+      ]
+    },
+    {
+      "id": "cave-treasure",
+      "title": {
+        "zh-Hant": "山洞尋寶",
+        "en": "Cave Treasure Hunt"
+      },
+      "concept": {
+        "zh-Hant": "從起點沿著通道一路往下走，每到一處就累加價值，用遞迴把每一種走法都試過（不重複造訪、不超過背包容量），找出最大總和。",
+        "en": "Walk from a starting point along the tunnels, adding up value at each stop. Use recursion to try every route (no revisits, never over the backpack limit) and find the largest total."
+      },
+      "core": {
+        "zh-Hant": "讀入每個節點的價值、重量與兩個去處 → 對每個起點做 DFS：檢查可前往（非 0、未造訪、放得下）→ 遞迴取最大值並回溯 → 依平手規則輸出最佳起點與總價值",
+        "en": "Read each node's value, weight and two exits → DFS from each start: check which exits are usable (not 0, not visited, fits) → recurse, take the maximum, backtrack → print the best start and total using the tie rule"
+      },
+      "problems": [
+        {
+          "id": "cave-treasure-easy",
+          "difficulty": "easy",
+          "title": {
+            "zh-Hant": "觀景步道",
+            "en": "Scenic Trails"
+          },
+          "tags": {
+            "zh-Hant": [
+              "遞迴",
+              "深度優先搜尋",
+              "回溯"
+            ],
+            "en": [
+              "recursion",
+              "depth-first search",
+              "backtracking"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 8
+        },
+        {
+          "id": "cave-treasure-medium",
+          "difficulty": "medium",
+          "title": {
+            "zh-Hant": "藏寶圖與背包",
+            "en": "Treasure Map and Backpack"
+          },
+          "tags": {
+            "zh-Hant": [
+              "遞迴",
+              "深度優先搜尋",
+              "回溯",
+              "字典"
+            ],
+            "en": [
+              "recursion",
+              "depth-first search",
+              "backtracking",
+              "dictionaries"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 9
+        },
+        {
+          "id": "cave-treasure-hard",
+          "difficulty": "hard",
+          "title": {
+            "zh-Hant": "深層礦坑",
+            "en": "The Deep Mine"
+          },
+          "tags": {
+            "zh-Hant": [
+              "動態規劃",
+              "有向無環圖",
+              "時間複雜度"
+            ],
+            "en": [
+              "dynamic programming",
+              "DAG",
+              "time complexity"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 9
+        }
+      ]
+    },
+    {
+      "id": "text-editor",
+      "title": {
+        "zh-Hant": "文字編輯器",
+        "en": "Text Editor"
+      },
+      "concept": {
+        "zh-Hant": "把文章存成「行 → 字的串列」，逐一解析編輯指令，依行號與字的位置插入、刪除、替換，並用完整的字做比對。",
+        "en": "Store a text as lines of word lists, parse each editing command, and insert, delete or replace by line number and word position, always matching whole words."
+      },
+      "core": {
+        "zh-Hant": "讀入文字並拆成字的串列 → 逐行讀指令、依名稱分派 → 用位置（從 1 起算）插入 / 刪除，或對全文逐字比對替換 → 輸出查詢結果與最後的文章",
+        "en": "Read the text and split it into word lists → read commands one by one and dispatch by name → insert / delete by position (counting from 1), or replace by matching whole words → print query results and the final text"
+      },
+      "problems": [
+        {
+          "id": "text-editor-easy",
+          "difficulty": "easy",
+          "title": {
+            "zh-Hant": "夜市跑馬燈",
+            "en": "Night Market Marquee"
+          },
+          "tags": {
+            "zh-Hant": [
+              "字串",
+              "串列",
+              "模擬"
+            ],
+            "en": [
+              "strings",
+              "lists",
+              "simulation"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 8
+        },
+        {
+          "id": "text-editor-medium",
+          "difficulty": "medium",
+          "title": {
+            "zh-Hant": "會議紀錄編輯器",
+            "en": "Meeting Minutes Editor"
+          },
+          "tags": {
+            "zh-Hant": [
+              "字串",
+              "二維串列",
+              "模擬"
+            ],
+            "en": [
+              "strings",
+              "2D list",
+              "simulation"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 9
+        },
+        {
+          "id": "text-editor-hard",
+          "difficulty": "hard",
+          "title": {
+            "zh-Hant": "長篇小說校對",
+            "en": "Proofreading the Novel"
+          },
+          "tags": {
+            "zh-Hant": [
+              "字串",
+              "字典",
+              "並查集",
+              "時間複雜度"
+            ],
+            "en": [
+              "strings",
+              "dictionaries",
+              "union-find",
+              "time complexity"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 9
+        }
+      ]
+    },
+    {
+      "id": "password-guessing",
+      "title": {
+        "zh-Hant": "密碼猜測",
+        "en": "Password Guessing"
+      },
+      "concept": {
+        "zh-Hant": "用 XAYB（位置相同 / 字元相同但位置不同）衡量兩個字串有多像，再把所有可能的答案逐一和線索比對，篩出符合的。",
+        "en": "Measure how close two strings are with XAYB (same position / same character in another position), then test every possible answer against the clues and keep the ones that agree."
+      },
+      "core": {
+        "zh-Hant": "讀入猜測與相似度 → 寫出計算 XAYB 的函式 → 列舉（或逐位建立並剪枝）所有候選答案 → 留下對每條線索都相符、且符合規則的 → 依指定順序輸出",
+        "en": "Read guesses and similarity scores → write a function that computes XAYB → enumerate (or build position by position with pruning) every candidate → keep those that agree with every clue and follow the rules → print in the required order"
+      },
+      "problems": [
+        {
+          "id": "password-guessing-easy",
+          "difficulty": "easy",
+          "title": {
+            "zh-Hant": "猜密碼裁判",
+            "en": "Password Game Referee"
+          },
+          "tags": {
+            "zh-Hant": [
+              "字串",
+              "集合",
+              "計數"
+            ],
+            "en": [
+              "strings",
+              "sets",
+              "counting"
+            ]
+          },
+          "sample_count": 1,
+          "hidden_count": 7
+        },
+        {
+          "id": "password-guessing-medium",
+          "difficulty": "medium",
+          "title": {
+            "zh-Hant": "保險箱密碼",
+            "en": "The Safe Code"
+          },
+          "tags": {
+            "zh-Hant": [
+              "暴力列舉",
+              "字串",
+              "集合"
+            ],
+            "en": [
+              "brute force",
+              "strings",
+              "sets"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 8
+        },
+        {
+          "id": "password-guessing-hard",
+          "difficulty": "hard",
+          "title": {
+            "zh-Hant": "電腦猜密碼",
+            "en": "The Computer Guesses the Password"
+          },
+          "tags": {
+            "zh-Hant": [
+              "回溯",
+              "剪枝",
+              "字串",
+              "時間複雜度"
+            ],
+            "en": [
+              "backtracking",
+              "pruning",
+              "strings",
+              "time complexity"
+            ]
+          },
+          "sample_count": 2,
+          "hidden_count": 10
+        }
+      ]
     }
   ]
 }

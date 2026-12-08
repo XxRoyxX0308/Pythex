@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "直播賓果大賽",
+    "en": "Live Bingo Tournament"
+  },
+  "tags": {
+    "zh-Hant": ["模擬", "計數器", "時間複雜度"],
+    "en": ["simulation", "counters", "time complexity"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "替每張卡建立「數字 → 位置」的對照，並為每個橫排、直行、兩條對角線準備計數器。圈一格只要把經過它的計數器加 1，計數器變成 N 就代表那條線剛完成。",
+      "分數不必每次重算：某條線剛完成時，先加 1 分，再看它和「已經完成的線」能不能組成新的圖形。例如中間的直行完成時，如果第 1 排已經完成，就多一個 T 型。",
+      "反過來也要處理：第 1 排完成時，之前已經完成的中間直行每一條都會組成 T 型；L 型與 X 型同理，誰後完成就由誰來加分。"
+    ],
+    "en": [
+      "For each card, map every number to its position, and keep a counter for each row, column and both diagonals. Circling a cell adds 1 to the counters through it, and a counter reaching N means that line was just completed.",
+      "Never recompute the score. When a line is completed, add 1 point, then check whether it forms new shapes with lines that are already complete. For example, when a middle column is completed and row 1 is already complete, that is one more T-shape.",
+      "Handle the other order as well: when row 1 is completed, every middle column that is already complete forms a T-shape. The same goes for the L and X shapes: whichever line completes the shape adds the bonus."
+    ]
+  }
+}

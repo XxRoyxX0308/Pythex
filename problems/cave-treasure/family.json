@@ -1,0 +1,16 @@
+{
+  "title": {
+    "zh-Hant": "山洞尋寶",
+    "en": "Cave Treasure Hunt"
+  },
+  "concept": {
+    "zh-Hant": "從起點沿著通道一路往下走，每到一處就累加價值，用遞迴把每一種走法都試過（不重複造訪、不超過背包容量），找出最大總和。",
+    "en": "Walk from a starting point along the tunnels, adding up value at each stop. Use recursion to try every route (no revisits, never over the backpack limit) and find the largest total."
+  },
+  "core": {
+    "zh-Hant": "讀入每個節點的價值、重量與兩個去處 → 對每個起點做 DFS：檢查可前往（非 0、未造訪、放得下）→ 遞迴取最大值並回溯 → 依平手規則輸出最佳起點與總價值",
+    "en": "Read each node's value, weight and two exits → DFS from each start: check which exits are usable (not 0, not visited, fits) → recurse, take the maximum, backtrack → print the best start and total using the tie rule"
+  },
+  "order": 5,
+  "origin": "IV. Cave Gold Hunt (20%)\nXiao Ming is an adventurer who has obtained a secret map of N caves. Each cave contains gold ore, as well as a treasure chest containing keys to other caves. Xiao Ming carries a backpack with a maximum weight capacity of M. Once he chooses to enter a cave, he must take all the gold inside. If the weight of the gold exceeds his backpack's remaining capacity, he cannot enter that cave.\nThe map allows Xiao Ming to start his adventure from any cave of his choice. Upon entering a cave, he can follow the paths to connected caves based on the keys found in the treasure chests. Please help Xiao Ming plan his route to find the starting cave that leads to the highest total gold value across all possible paths.\nRules of the Caves:\n1. Each cave has a unique identification number (ID).\n2. Each cave contains gold with a specific Value (V) and Weight (W).\n3. The adventure ends if he reaches a cave with no further keys or if he encounters a cave he has already visited (no cycles allowed).\n4. Gold must be taken in its entirety; partial collection or discarding gold is not allowed.\n5. Total gold weight must not exceed the backpack limit M.\nInput Specifications\n1. First Line: An integer N, the number of caves (3 <= N <= 7).\n2. Second Line: An integer M, the backpack weight limit (1 <= M <= 40).\n3. Lines 3 to N+2: Each line contains five integers: Cave ID, Gold Value (V), Gold Weight (W), Next accessible Cave ID Y, Next accessible Cave ID Z. (A Cave ID of 0 indicates no further cave can be explored in that direction.)\nOutput Specifications\nOutput two integers separated by a space: the best starting cave ID and the maximum total value. If multiple starting caves yield the same maximum value, choose the one with the smallest Cave ID.\nExample: N=5, M=20; caves: 1 6 6 2 4 / 2 5 5 3 4 / 3 7 7 2 5 / 4 4 4 2 3 / 5 0 0 0 0 -> 1 18 (route 1, 2, 3, 5: 6+5+7 = 18, within capacity 20).\nSamples:\n4 / 30 / 10 10 5 11 12 / 11 10 5 0 0 / 12 10 5 0 0 / 50 60 20 0 0 -> 50 60\n3 / 20 / 1 10 10 0 0 / 2 20 10 0 0 / 3 30 10 0 0 -> 3 30\n3 / 20 / 3 10 20 7 0 / 7 100 20 0 0 / 8 50 10 0 0 -> 7 100\n7 / 40 / 10 10 10 20 30 / 20 10 10 40 50 / 30 10 10 60 70 / 40 5 5 0 0 / 50 5 5 0 0 / 60 5 5 0 0 / 70 5 5 0 0 -> 10 25"
+}

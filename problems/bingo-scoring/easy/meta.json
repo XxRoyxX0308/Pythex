@@ -1,0 +1,22 @@
+{
+  "title": {
+    "zh-Hant": "動物園集章卡",
+    "en": "Zoo Stamp Card"
+  },
+  "tags": {
+    "zh-Hant": ["二維串列", "集合", "計數"],
+    "en": ["2D list", "sets", "counting"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "把逛過的編號放進集合 visited，之後就能用 card[r][c] in visited 判斷某格有沒有蓋章。",
+      "分別檢查 N 個橫排、N 個直行，再加上兩條對角線：card[i][i] 與 card[i][N - 1 - i]。"
+    ],
+    "en": [
+      "Put the visited numbers in a set visited. Then card[r][c] in visited tells you whether a cell is stamped.",
+      "Check the N rows, the N columns, and the two diagonals: card[i][i] and card[i][N - 1 - i]."
+    ]
+  }
+}

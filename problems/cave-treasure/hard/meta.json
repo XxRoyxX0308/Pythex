@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "深層礦坑",
+    "en": "The Deep Mine"
+  },
+  "tags": {
+    "zh-Hant": ["動態規劃", "有向無環圖", "時間複雜度"],
+    "en": ["dynamic programming", "DAG", "time complexity"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "暴力 DFS 會一再重算同一個礦坑之後的路線。同一個礦坑、同樣的剩餘容量，接下來能拿到的最大值永遠一樣，可以記下來重複使用。",
+      "定義 best[i][c]：背包還剩 c 時，進入 i 號礦坑並繼續往下走最多能拿多少（c < W[i] 時進不去）。那麼 best[i][c] = V[i] + max(0, best[Y][c − W[i]], best[Z][c − W[i]])。",
+      "鑰匙只通往編號更大的礦坑，所以從 i = N 倒著算到 1，用到的 best[Y]、best[Z] 一定已經算好。答案就是 best[i][M] 最大的 i。"
+    ],
+    "en": [
+      "A plain DFS recomputes the routes below the same cave again and again. For the same cave and the same remaining capacity, the best you can still collect never changes, so store it and reuse it.",
+      "Define best[i][c] as the most you can collect by entering cave i with capacity c left and continuing downward (impossible when c < W[i]). Then best[i][c] = V[i] + max(0, best[Y][c − W[i]], best[Z][c − W[i]]).",
+      "Keys only lead to larger numbers, so compute from i = N down to 1. Then best[Y] and best[Z] are always ready when you need them. The answer is the i with the largest best[i][M]."
+    ]
+  }
+}

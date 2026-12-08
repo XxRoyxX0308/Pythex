@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "週末版對角線數獨",
+    "en": "Weekend Diagonal Sudoku"
+  },
+  "tags": {
+    "zh-Hant": ["回溯", "剪枝", "位元運算", "時間複雜度"],
+    "en": ["backtracking", "pruning", "bitmasks", "time complexity"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "替每個橫排、直行、區塊和兩條對角線各準備一個記錄（集合或位元遮罩），記下已經用過的數字。填入或拿掉數字時同步更新，就不必每次重新掃描。",
+      "格子 (r, c) 在左上到右下的對角線上當 r == c，在右上到左下的對角線上當 r + c == 8。",
+      "不要固定從左上角開始填。每一步先找出「可以填的數字最少」的空格：只剩一種就直接填，沒有任何數字可填就立刻回頭。"
+    ],
+    "en": [
+      "Keep a record (a set or a bitmask) of the numbers used in each row, column, box and both diagonals. Update it when you place or remove a number, so you never rescan.",
+      "Cell (r, c) is on the top-left to bottom-right diagonal when r == c, and on the top-right to bottom-left diagonal when r + c == 8.",
+      "Do not always fill from the top-left. At each step, pick the empty cell with the fewest possible values: fill it directly if only one is left, and backtrack immediately if none are."
+    ]
+  }
+}

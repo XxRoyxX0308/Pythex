@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "花圃配色",
+    "en": "Flower Bed"
+  },
+  "tags": {
+    "zh-Hant": ["二維串列", "回溯", "遞迴"],
+    "en": ["2D list", "backtracking", "recursion"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "先寫一個函式 ok(r, c, v)：檢查把 v 放在 (r, c) 時，同一橫排、同一直行、同一個 2 × 2 區塊有沒有已經出現 v。",
+      "(r, c) 所在區塊的左上角是 (r // 2 * 2, c // 2 * 2)。",
+      "用遞迴依序處理每個空格：試 1 到 4，合法就填進去並處理下一格；後面走不通時，把這格改回 0 再試下一個數字。"
+    ],
+    "en": [
+      "Write a function ok(r, c, v) that checks whether v already appears in the same row, the same column or the same 2 × 2 section.",
+      "The top-left corner of the section containing (r, c) is (r // 2 * 2, c // 2 * 2).",
+      "Handle the empty cells one by one with recursion: try 1 to 4, place a value that is allowed and move on. If the rest cannot be filled, set the cell back to 0 and try the next value."
+    ]
+  }
+}

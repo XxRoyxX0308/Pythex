@@ -1,0 +1,24 @@
+{
+  "title": {
+    "zh-Hant": "長篇小說校對",
+    "en": "Proofreading the Novel"
+  },
+  "tags": {
+    "zh-Hant": ["字串", "字典", "並查集", "時間複雜度"],
+    "en": ["strings", "dictionaries", "union-find", "time complexity"]
+  },
+  "time_limit_ms": 2000,
+  "compare": "lines",
+  "hints": {
+    "zh-Hant": [
+      "不要在每個位置存字串本身，改存它屬於哪一「群」。同一群的字永遠拼法相同，群記錄自己的名字和目前有幾個字；再用字典記錄「名字 → 群」。",
+      "rp old new：如果 new 還不存在，只要把 old 那群改名，完全不必碰任何位置。如果 new 已經存在，就要把兩群合併成一群。",
+      "合併可以用並查集：讓一群的根指向另一群的根，查名字時沿著 parent 往上找到根（記得路徑壓縮）。dw 要把那個字所在群的數量減 1。"
+    ],
+    "en": [
+      "Do not store the word itself at each position. Store which group it belongs to instead. Words in a group always share the same spelling; each group keeps its name and its current size, and a dict maps a name to its group.",
+      "For rp old new: if new does not exist yet, just rename old's group, without touching any position. If new already exists, merge the two groups into one.",
+      "Merge with union-find: point one group's root to the other's root, and to find a word's name, follow parent links up to the root (with path compression). dw decreases the size of the deleted word's group by 1."
+    ]
+  }
+}

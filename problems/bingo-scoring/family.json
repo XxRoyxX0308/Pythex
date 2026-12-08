@@ -1,0 +1,16 @@
+{
+  "title": {
+    "zh-Hant": "賓果計分",
+    "en": "Bingo Scoring"
+  },
+  "concept": {
+    "zh-Hant": "在 N × N 卡片上圈出被叫到的數字，數出完成的橫排、直行、對角線，再依照連線組成的圖形加分。",
+    "en": "Circle the called numbers on an N × N card, count the completed rows, columns and diagonals, and award extra points for the shapes those lines form."
+  },
+  "core": {
+    "zh-Hant": "讀入 N × N 卡片 → 建立「數字 → 位置」並圈選號碼 → 判斷每個橫排 / 直行 / 對角線是否完成 → 依規則組合成圖形並計分 → 輸出分數或比較結果",
+    "en": "Read an N × N card → map numbers to positions and circle the calls → decide which rows / columns / diagonals are complete → combine them into shapes and score by the rules → print the scores or the comparison"
+  },
+  "order": 4,
+  "origin": "II. Bingo Game (25%)\nTwo players, A and B, are playing a Bingo game. Each player inputs an N x N matrix (3 <= N <= 6) containing unique numbers from 1 to N^2. During the game, M numbers (N <= M <= N^2) are called (circled). You must check each player's matrix to identify completed lines and calculate their total scores based on the following rules.\nScoring Rules (Array indices start from 1):\n1. Standard Lines: Each completed horizontal row, vertical column, or main diagonal (top-left to bottom-right or top-right to bottom-left) is worth 1 point.\n2. T-Shape: Formed by the 1st horizontal row plus any single vertical column from the 2nd to the (N-1)th column. Each T-shape is worth 2 points. (Note: Multiple T-shapes can exist simultaneously).\n3. X-Shape & L-Shape:\n- X-Shape: Formed when both main diagonals are completed. Worth 3 points.\n- L-Shape: Formed by the 1st vertical column plus the Nth horizontal row. Worth 3 points.\nOutput Requirements: Compare the final scores of both players:\n- If Player A has a higher score, output: A Win\n- If Player B has a higher score, output: B Win\n- If the scores are equal, output: Tie\nInput: N, then M, then A's matrix (N lines), then B's matrix (N lines), then M called numbers.\nExample: 3 / 5 / A = 1 2 3, 4 5 6, 7 8 9 / B = 1 2 5, 3 7 9, 4 8 6 / called 1 4 7 8 9 -> A Win (A completes 1 column, 1 row and an L-shape: 5 points; B has 0 points).\nSamples:\n3 / 5 / A = 1 2 7, 4 5 6, 9 8 3 / B = 9 2 7, 3 5 1, 4 8 6 / 1 3 5 7 6 -> Tie\n4 / 4 / A = 9 10 1 2, 6 11 16 4, 3 15 12 14, 5 7 13 8 / B = 14 11 5 9, 10 16 15 3, 13 2 6 7, 1 12 8 4 / 9 11 12 8 -> A Win\n5 / 9 / A = 11 1 17 23 10, 4 24 20 2 6, 9 13 22 8 15, 5 19 14 3 7, 21 16 12 18 25 / B = 21 25 23 15 18, 12 4 19 8 13, 24 17 9 22 2, 10 20 1 16 14, 3 6 5 11 7 / 21 25 23 15 18 19 9 1 5 -> B Win\n4 / 10 / A = 15 1 2 14, 9 16 4 8, 3 5 13 7, 10 11 6 12 / B = 13 15 1 16, 12 14 9 11, 3 8 5 6, 4 10 7 2 / 15 1 2 14 16 5 11 4 13 6 -> A Win\n3 / 5 / A = 2 5 6, 1 8 7, 9 3 4 / B = 8 3 7, 6 5 1, 9 2 4 / 2 8 4 6 9 -> Tie\n4 / 15 / A = 6 14 8 7, 5 16 2 3, 15 4 13 12, 9 10 11 1 / B = 6 14 8 7, 5 16 4 10, 15 2 13 12, 9 3 11 1 / 6 14 8 7 5 16 15 2 13 12 9 3 11 1 -> B Win"
+}
